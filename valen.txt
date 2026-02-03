@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Day 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.card {
+    width: 90%;
+    max-width: 350px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    background: #ff2e63;
+    color: white;
+    margin-top: 10px;
+}
+
+.share {
+    background: #25D366;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💝 Valentine’s Surprise 💝</h2>
+    <input type="text" id="msg" placeholder="Happy Valentine’s Day my dear">
+    <button onclick="goNext()">Let’s Celebrate It 💕</button>
+    <button class="share" onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+</div>
+
+<script>
+function goNext() {
+    window.location.href = "celebrate.html";
+}
+
+function shareWhatsApp() {
+    const message = document.getElementById("msg").value || 
+        "Happy Valentine’s Day my dear 💖✨";
+    const link = window.location.href.replace("index.html","");
+    const url = `https://wa.me/?text=${encodeURIComponent(message + " 💕\n" + link)}`;
+    window.open(url, "_blank");
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celebrate Love ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff4e50, #f9d423);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 2;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h2 {
+    color: #ff2e63;
+    margin-bottom: 15px;
+}
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.photo {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.photo img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.quote {
+    padding: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.share {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    background: #25D366;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="modal">
+    <div class="modal-content">
+        <h2>❤️ My Love ❤️</h2>
+
+        <div class="gallery">
+            <div class="photo">
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+                <div class="quote">"Every love story is beautiful, but ours is my favorite."</div>
+            </div>
+
+            <div class="photo">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9">
+                <div class="quote">"You are my today and all of my tomorrows."</div>
+            </div>
+
+            <div class="photo">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1">
+                <div class="quote">"I fell in love with you, and I’m still falling."</div>
+            </div>
+        </div>
+
+        <button class="share" onclick="shareWhatsApp()">
+            Share This Love 💚
+        </button>
+    </div>
+</div>
+
+<script>
+function shareWhatsApp() {
+    const message = "I made something special for you 💖✨";
+    const url = `https://wa.me/?text=${encodeURIComponent(message + "\n" + window.location.href)}`;
+    window.open(url, "_blank");
+}
+
+// Floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 250);
+</script>
+
+</body>
+</html>
